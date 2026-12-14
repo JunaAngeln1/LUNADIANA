@@ -173,15 +173,30 @@ h1 em {
   animation: lunar-float 16s ease-in-out infinite;
 }
 @keyframes lunar-float {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(calc(2px * var(--moon-motion)), calc(-5px * var(--moon-motion)), 0); }
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(
+      calc(2px * var(--moon-motion)),
+      calc(-5px * var(--moon-motion)),
+      0
+    );
+  }
 }
 @keyframes lunar-turn {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(calc(1.4deg * var(--moon-motion))); }
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(calc(1.4deg * var(--moon-motion)));
+  }
 }
 @keyframes lunar-halo-breathe {
-  0%, 100% {
+  0%,
+  100% {
     opacity: calc(0.8 + var(--approach) * 0.5);
     transform: scale(1);
   }
@@ -1042,6 +1057,46 @@ h1 em {
   margin-top: 20px;
   text-align: center;
 }
+.wish-slots {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin: 18px 0 8px;
+}
+.wish-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 48px;
+  border: 1px solid #b4c6e026;
+  color: #a8b8d0;
+}
+.wish-slot.saved {
+  color: var(--gold);
+}
+.wish-slot[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: #d4b98c0d;
+}
+.wish-slot small {
+  font-size: 9px;
+}
+.wish-counter {
+  font-size: 10px;
+  color: #a8b8d0;
+  text-align: center;
+  margin-bottom: 18px;
+}
+@media (max-width: 600px) {
+  .wish-modal textarea {
+    font-size: 16px;
+  }
+  .wish-slots {
+    gap: 3px;
+  }
+}
 .wish-options .delete-button {
   display: flex;
   margin: 10px auto 0;
@@ -1335,14 +1390,14 @@ h1 em {
     scale: 1.6;
   }
   85% {
-    left: 77%;
-    top: 27%;
+    left: var(--wish-end-x, 77%);
+    top: var(--wish-end-y, 27%);
     opacity: 1;
     scale: 1;
   }
   100% {
-    left: 77%;
-    top: 27%;
+    left: var(--wish-end-x, 77%);
+    top: var(--wish-end-y, 27%);
     opacity: 0;
     scale: 0.8;
   }
@@ -1629,8 +1684,8 @@ h1 em {
     width: 17px;
   }
   .wish-star {
-    left: 80% !important;
-    top: 32% !important;
+    left: var(--wish-mobile-x, 80%) !important;
+    top: var(--wish-mobile-y, 32%) !important;
   }
   .star-caption {
     font-size: 6px;
@@ -1820,14 +1875,14 @@ h1 em {
     scale: 1.6;
   }
   85% {
-    left: 80%;
-    top: 32%;
+    left: var(--wish-mobile-x, 80%);
+    top: var(--wish-mobile-y, 32%);
     opacity: 1;
     scale: 1;
   }
   100% {
-    left: 80%;
-    top: 32%;
+    left: var(--wish-mobile-x, 80%);
+    top: var(--wish-mobile-y, 32%);
     opacity: 0;
     scale: 0.8;
   }

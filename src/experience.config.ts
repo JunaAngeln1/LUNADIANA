@@ -19,7 +19,7 @@ export const config = {
     moonHeight: "./assets/moon-height.jpg",
     moonFallback: "./assets/full-moon.webp",
     silhouette: "./assets/girl.svg",
-    music: "",
+    music: "./assets/lunar-ambient.wav",
   },
   sharingEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT || "",
   intro: [

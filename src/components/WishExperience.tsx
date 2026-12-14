@@ -3,13 +3,20 @@ import { ArrowUpRight, Check, Trash2, Send, Sparkles } from "lucide-react";
 import { Modal } from "./Modal";
 import { config } from "../experience.config";
 import type { Wish } from "../lib/storage";
+import { WISH_LIMIT, wishPositions } from "../lib/storage";
 export function WishExperience({
   wish,
+  wishes,
+  slot,
+  onSelect,
   onSave,
   onDelete,
   onClose,
 }: {
   wish: Wish | null;
+  wishes: Wish[];
+  slot: number;
+  onSelect: (slot: number) => void;
   onSave: (wish: Wish, animate: boolean) => boolean;
   onDelete: () => void;
   onClose: () => void;
@@ -20,17 +27,30 @@ export function WishExperience({
     [confirmDelete, setConfirmDelete] = useState(false),
     [consent, setConsent] = useState(false);
   const abort = useRef<AbortController | null>(null);
+  const drafts = useRef<Record<number, string>>({});
   useEffect(() => () => abort.current?.abort(), []);
+  useEffect(() => {
+    abort.current?.abort();
+    setText(drafts.current[slot] ?? wish?.content ?? "");
+    setError("");
+    setConsent(false);
+    setConfirmDelete(false);
+    setSending(false);
+  }, [slot, wish?.id]);
   function save() {
     if (!text.trim()) {
       setError("Escribe algo que te gustaría confiarle al universo.");
       return;
     }
     const next: Wish = {
+      slot,
       id: wish?.id || crypto.randomUUID(),
       content: text.trim(),
       createdAt: wish?.createdAt || new Date().toISOString(),
-      position: wish?.position || { x: 77, y: 27 },
+      position: wish?.position || {
+        x: wishPositions[slot].x,
+        y: wishPositions[slot].y,
+      },
       saved: true,
       shared: wish?.content === text.trim() ? wish.shared : false,
     };
@@ -79,6 +99,30 @@ export function WishExperience({
       <p className="eyebrow">UN INSTANTE · UNA POSIBILIDAD</p>
       <h2>{wish ? "Tu deseo sigue brillando." : config.wish.title}</h2>
       <p className="modal-description">{config.wish.description}</p>
+      <div className="wish-slots" role="group" aria-label="Tus siete deseos">
+        {Array.from({ length: WISH_LIMIT }, (_, index) => {
+          const saved = wishes.some((item) => item.slot === index);
+          return (
+            <button
+              key={index}
+              type="button"
+              className={`wish-slot ${saved ? "saved" : ""}`}
+              aria-label={
+                saved ? `Abrir deseo ${index + 1}` : `Añadir deseo ${index + 1}`
+              }
+              aria-pressed={slot === index}
+              disabled={sending}
+              onClick={() => onSelect(index)}
+            >
+              <span aria-hidden="true">{saved ? "✦" : "+"}</span>
+              <small>{index + 1}</small>
+            </button>
+          );
+        })}
+      </div>
+      <p className="wish-counter">
+        Deseo {slot + 1} de {WISH_LIMIT} · {wishes.length} guardados
+      </p>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -93,6 +137,7 @@ export function WishExperience({
           value={text}
           onChange={(e) => {
             setText(e.target.value);
+            drafts.current[slot] = e.target.value;
             setError("");
           }}
           placeholder={config.wish.placeholder}

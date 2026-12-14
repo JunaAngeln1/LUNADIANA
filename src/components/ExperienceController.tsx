@@ -15,7 +15,13 @@ import {
 } from "lucide-react";
 import { config } from "../experience.config";
 import { audio } from "../lib/audio";
-import { loadProgress, loadWish, store } from "../lib/storage";
+import {
+  loadProgress,
+  loadWishes,
+  storeWishes,
+  wishPositions,
+  store,
+} from "../lib/storage";
 import type { Wish, Progress } from "../lib/storage";
 import { UniverseScene } from "./UniverseScene";
 import { CinematicIntro } from "./CinematicIntro";
@@ -34,7 +40,9 @@ const positions = [
 ];
 export function ExperienceController() {
   const [progress, setProgress] = useState(loadProgress),
-    [wish, setWish] = useState(loadWish);
+    [wishes, setWishes] = useState(loadWishes);
+  const [wishSlot, setWishSlot] = useState(0);
+  const wish = wishes.find((item) => item.slot === wishSlot) ?? null;
   const [stage, setStage] = useState<Stage>(() =>
     loadProgress().intro ? "explore" : "intro",
   );
@@ -49,13 +57,14 @@ export function ExperienceController() {
     [automatic, setAutomatic] = useState(false),
     [approach, setApproach] = useState(progress.moon ? 1 : 0),
     [moonMoment, setMoonMoment] = useState(false),
-    [wishFlight, setWishFlight] = useState(false);
+    [wishFlight, setWishFlight] = useState<Wish | null>(null);
   const [systemReduced, setSystemReduced] = useState(
       () => matchMedia("(prefers-reduced-motion: reduce)").matches,
     ),
     [paused, setPaused] = useState(false);
   const reduced = systemReduced || paused;
   const activated = useRef(false),
+    audioRequest = useRef(0),
     completed = useRef(progress.moon),
     toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const notify = useCallback((text: string) => {
@@ -67,6 +76,19 @@ export function ExperienceController() {
     (patch: Partial<Progress>) => setProgress((p) => ({ ...p, ...patch })),
     [],
   );
+  const enableAudio = useCallback(() => {
+    const request = ++audioRequest.current;
+    activated.current = true;
+    void audio.set(true).then((playing) => {
+      if (request !== audioRequest.current || document.hidden) return;
+      if (!playing) {
+        update({ audio: false });
+        notify(
+          "No se pudo activar el sonido. Toca el altavoz para reintentarlo y revisa el volumen multimedia del iPhone.",
+        );
+      }
+    });
+  }, [notify, update]);
   useEffect(() => {
     if (!store("lunar_progress", progress))
       notify(
@@ -111,7 +133,9 @@ export function ExperienceController() {
   }, []);
   useEffect(() => {
     if (!loading && progress.intro)
-      notify(`${config.welcome}${wish ? " " + config.welcomeWish : ""}`);
+      notify(
+        `${config.welcome}${wishes.length ? " " + config.welcomeWish : ""}`,
+      );
     return () => clearTimeout(toastTimer.current);
   }, [loading]);
   useEffect(() => {
@@ -129,31 +153,45 @@ export function ExperienceController() {
     return () => clearTimeout(timer);
   }, [stage, update]);
   useEffect(() => {
-    const activate = () => {
-      if (!activated.current) {
-        activated.current = true;
-        if (progress.audio) void audio.set(true);
-      }
+    const activate = (event: Event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest(".audio-control")
+      )
+        return;
+      if (
+        event instanceof KeyboardEvent &&
+        event.key !== "Enter" &&
+        event.key !== " "
+      )
+        return;
+      activated.current = true;
+      if (progress.audio && audio.needsResume) enableAudio();
     };
-    document.addEventListener("pointerdown", activate, { once: true });
-    document.addEventListener("keydown", activate, { once: true });
+    document.addEventListener("click", activate);
+    document.addEventListener("keydown", activate);
     return () => {
-      document.removeEventListener("pointerdown", activate);
+      document.removeEventListener("click", activate);
       document.removeEventListener("keydown", activate);
     };
-  }, [progress.audio]);
+  }, [progress.audio, enableAudio]);
   useEffect(() => {
     const visibility = () => {
       document.documentElement.classList.toggle("page-hidden", document.hidden);
       if (document.hidden) {
         setHolding(false);
         setAutomatic(false);
+        audioRequest.current++;
         void audio.set(false);
-      } else if (activated.current && progress.audio) void audio.set(true);
+      } else if (activated.current && progress.audio) {
+        notify(
+          "Toca el cielo o el altavoz para volver a escuchar tu universo.",
+        );
+      }
     };
     document.addEventListener("visibilitychange", visibility);
     return () => document.removeEventListener("visibilitychange", visibility);
-  }, [progress.audio]);
+  }, [progress.audio, notify]);
   useEffect(
     () => () => {
       void audio.set(false);
@@ -174,7 +212,9 @@ export function ExperienceController() {
     let frame = 0,
       last = performance.now();
     function step(now: number) {
-      const delta = Math.min(now - last, 60) / config.timing.hold;
+      // Use elapsed time so Safari's reduced frame rate cannot turn a four-second
+      // interaction into a much longer hold. Visibility changes cancel the hold.
+      const delta = Math.max(0, now - last) / config.timing.hold;
       last = now;
       setApproach((p) =>
         Math.max(
@@ -211,12 +251,11 @@ export function ExperienceController() {
   }, [moonMoment, reduced]);
   useEffect(() => {
     if (!wishFlight) return;
-    const timer = setTimeout(() => setWishFlight(false), 3000);
+    const timer = setTimeout(() => setWishFlight(null), 3000);
     return () => clearTimeout(timer);
   }, [wishFlight]);
   function start() {
     activated.current = true;
-    if (progress.audio) void audio.set(true);
     setStage("journey");
   }
   function skip() {
@@ -229,11 +268,15 @@ export function ExperienceController() {
     audio.chime();
   }
   function saveWish(next: Wish, animate: boolean) {
-    if (!store("lunar_wish", next)) return false;
-    setWish(next);
+    const updated = [
+      ...wishes.filter((item) => item.slot !== next.slot),
+      next,
+    ].sort((a, b) => a.slot - b.slot);
+    if (!storeWishes(updated)) return false;
+    setWishes(updated);
     if (animate) {
       setModal(null);
-      setWishFlight(true);
+      setWishFlight(next);
       audio.chime();
       notify(`${config.wish.confirmation} ${config.wish.after}`);
     }
@@ -241,8 +284,13 @@ export function ExperienceController() {
   }
   function toggleAudio() {
     activated.current = true;
-    void audio.set(!progress.audio);
-    update({ audio: !progress.audio });
+    const on = !progress.audio || audio.needsResume;
+    if (on) enableAudio();
+    else {
+      audioRequest.current++;
+      void audio.set(false);
+    }
+    update({ audio: on });
   }
   const exploring = stage === "explore",
     visible = stage === "reveal" || exploring;
@@ -346,20 +394,34 @@ export function ExperienceController() {
                 audio.chime();
               }}
             />
-            {wish && (
+            {wishes.map((savedWish) => (
               <button
-                className={`wish-star ${wishFlight ? "arriving" : ""}`}
-                style={{
-                  left: `${wish.position.x}%`,
-                  top: `${wish.position.y}%`,
+                key={savedWish.id}
+                className={`wish-star ${wishFlight?.id === savedWish.id ? "arriving" : ""}`}
+                style={
+                  {
+                    left: `${savedWish.position.x}%`,
+                    top: `${savedWish.position.y}%`,
+                    "--wish-mobile-x": `${wishPositions[savedWish.slot].mobileX}%`,
+                    "--wish-mobile-y": `${wishPositions[savedWish.slot].mobileY}%`,
+                  } as CSSProperties
+                }
+                onClick={() => {
+                  setWishSlot(savedWish.slot);
+                  setModal("wish");
                 }}
-                onClick={() => setModal("wish")}
-                aria-label="Leer o editar mi deseo"
+                aria-label={
+                  savedWish.slot === 0
+                    ? "Leer o editar mi deseo"
+                    : `Leer o editar mi deseo ${savedWish.slot + 1}`
+                }
               >
                 <span>✦</span>
-                <span className="star-caption">Tu deseo</span>
+                <span className="star-caption">
+                  Tu deseo {savedWish.slot + 1}
+                </span>
               </button>
-            )}
+            ))}
           </div>
         )}
       </UniverseScene>
@@ -503,8 +565,8 @@ export function ExperienceController() {
           >
             <span className="shooting-icon">⟋</span>
             <span>
-              {wish
-                ? "Tu deseo entre las estrellas"
+              {wishes.length
+                ? `Tus deseos entre las estrellas (${wishes.length}/7)`
                 : "Una estrella fugaz. Un deseo."}
             </span>
             <ArrowUpRight size={15} />
@@ -554,7 +616,18 @@ export function ExperienceController() {
         </div>
       )}
       {wishFlight && (
-        <div className="wish-flight" aria-hidden="true">
+        <div
+          className="wish-flight"
+          aria-hidden="true"
+          style={
+            {
+              "--wish-end-x": `${wishFlight.position.x}%`,
+              "--wish-end-y": `${wishFlight.position.y}%`,
+              "--wish-mobile-x": `${wishPositions[wishFlight.slot].mobileX}%`,
+              "--wish-mobile-y": `${wishPositions[wishFlight.slot].mobileY}%`,
+            } as CSSProperties
+          }
+        >
           {Array.from({ length: 18 }, (_, i) => (
             <i key={i} style={{ "--i": i } as CSSProperties} />
           ))}
@@ -564,10 +637,14 @@ export function ExperienceController() {
       {modal === "wish" && (
         <WishExperience
           wish={wish}
+          wishes={wishes}
+          slot={wishSlot}
+          onSelect={setWishSlot}
           onSave={saveWish}
           onDelete={() => {
-            if (store("lunar_wish", null)) {
-              setWish(null);
+            const remaining = wishes.filter((item) => item.slot !== wishSlot);
+            if (storeWishes(remaining)) {
+              setWishes(remaining);
               setModal(null);
               notify(
                 "Tu deseo se ha ido. El cielo sigue abierto a otros nuevos.",

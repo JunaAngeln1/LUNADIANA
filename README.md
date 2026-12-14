@@ -41,7 +41,8 @@ Las instrucciones funcionales (cerrar, guardar, eliminar…) permanecen en sus c
 - **Cielo:** estrellas Canvas 2D, nebulosas CSS y constelaciones SVG. No requiere descargar imágenes remotas durante la visita.
 - **Silueta:** `public/assets/girl.svg` es una silueta vectorial original de espaldas. **No es un recurso fotorrealista.** Para obtener ese acabado, añade una fotografía segmentada con permiso de uso en `public/assets/girl.webp` (fondo transparente, figura completa, vista de espaldas) y cambia `assets.silhouette`. Ajusta `.girl` si la proporción del recurso cambia.
 - **Paisaje:** composición original de montañas SVG, niebla y reflejo simulado; no es una fotografía.
-- **Audio:** armonías originales sintetizadas con Web Audio, envolventes tipo piano suave y campanillas; no es una grabación de piano acústico. Para usar una pieza instrumental real, añade un MP3/OGG con licencia adecuada y configura `assets.music`. El audio solo arranca tras una interacción y se controla desde la esquina superior.
+- **Audio:** bucle original de 32 segundos con timbre de piano suave, incluido como `public/assets/lunar-ambient.wav`. Se reproduce mediante audio nativo HTML, sin depender de que Web Audio se desbloquee en iOS. Las campanillas utilizan Web Audio cuando está disponible. No es una grabación de piano acústico. Para regenerar el archivo: `node scripts/prepare-audio.mjs`. Puedes sustituirlo por un MP3/OGG con licencia adecuada mediante `assets.music`; si dejas esa ruta vacía se utiliza la síntesis en vivo.
+- **Safari/iPhone:** toca el altavoz de la esquina superior para activar sonido. `play()` y `AudioContext.resume()` se solicitan directamente durante el gesto, sin esperas previas. Se pide una sesión `playback` cuando el navegador admite `navigator.audioSession`. Al regresar de otra pestaña o bloquear la pantalla, un nuevo toque permite reanudar. Si el navegador rechaza la reproducción, se muestra un aviso y el botón permite reintentar. El volumen multimedia y la salida seleccionada (altavoz/Bluetooth) siguen dependiendo del dispositivo.
 - Las fuentes se sirven localmente. Créditos y licencias de imágenes: **`public/credits.html`**, también desplegado como `/credits.html`.
 
 Para volver a descargar y optimizar los recursos originales (requiere conexión):
@@ -56,7 +57,7 @@ El TIFF 4K se convierte con Sharp. Los recursos ya están incluidos; este paso n
 
 1. Introducción → viaje de 7 segundos → aparición de 8,5 segundos → exploración. «Ir a mi universo» permite omitirla.
 2. Siete estrellas revelan una dedicatoria cada una. La constelación dibuja la inicial al descubrirla.
-3. La invitación fija a la estrella fugaz abre el deseo sin perseguir un objetivo móvil.
+3. La invitación fija a la estrella fugaz abre un selector de **siete deseos**: el original y seis espacios adicionales. Toca un número con «+» para añadir uno. Cada deseo guardado tiene su propia estrella dorada y se puede editar, eliminar o compartir individualmente. Los borradores se conservan al cambiar de espacio mientras la ventana siga abierta.
 4. Mantener presionada la Luna durante 4 segundos la acerca. Soltar antes revierte suavemente. «Acercar la Luna» y activar la Luna con teclado ofrecen la alternativa de un solo clic.
 5. Se abre la carta final; después puede recuperarse desde el sobre o la propia Luna. No es necesario descubrir todas las estrellas.
 6. Los controles inferiores permiten reducir el movimiento y repetir la introducción conservando los recuerdos.
@@ -64,8 +65,9 @@ El TIFF 4K se convierte con Sharp. Los recursos ya están incluidos; este paso n
 ## Persistencia y privacidad
 
 - `lunar_progress`: introducción, estrellas, constelación, Luna, carta y audio.
-- `lunar_wish`: identificador, contenido, fecha, posición, estado de guardado y de compartición.
-- La estrella dorada permite consultar, editar o eliminar el deseo.
+- `lunar_wish`: formato `{ version: 2, wishes: [...] }`, con hasta siete deseos. Cada uno guarda espacio (`slot` 0–6), identificador, contenido, fecha, posición, estado de guardado y de compartición.
+- Se lee automáticamente el formato anterior de un único deseo y se conserva en el primer espacio, incluyendo su identificador, fecha y estado de compartición. La próxima operación de guardado o borrado persiste el formato nuevo en una sola escritura.
+- Cada estrella dorada permite consultar, editar o eliminar solo su deseo. Eliminar uno libera su espacio sin modificar los restantes.
 - Se manejan datos dañados y almacenamiento bloqueado; se informa cuando el navegador no puede guardar.
 - `localStorage` pertenece al **navegador y origen actuales**: cambiar de dispositivo, dominio, puerto o limpiar datos no conserva los recuerdos.
 - **No puedes leer desde tu equipo lo guardado en el teléfono de ella.** No existe sincronización remota ni envío automático.
@@ -75,6 +77,8 @@ Utilidad local en la consola:
 ```js
 window.lunarDebug()
 ```
+
+La utilidad devuelve `wishes` con la colección completa y `wish` con el primer deseo para compatibilidad.
 
 Para reiniciar manualmente todos los recuerdos de tu propio navegador durante desarrollo:
 
@@ -144,8 +148,8 @@ La escena 3D solo se carga de forma diferida cuando no se configura una imagen p
 
 ```bash
 npm run build
-npx playwright install chromium
+npx playwright install chromium webkit
 npx playwright test
 ```
 
-Pruebas Chromium en escritorio y emulación iPhone: recorrido completo, estrellas, constelación, validación y persistencia de deseos, edición y eliminación, acercamiento y carta, teclado, Escape, presión cancelada, movimiento reducido y fallback sin WebGL. Las capturas quedan en `test-results/`. La emulación no sustituye una prueba en Safari/iOS físico.
+Pruebas Chromium en escritorio y emulación iPhone, más WebKit con perfil iPhone: recorrido completo, estrellas, constelación, validación y persistencia de deseos, edición y eliminación, acercamiento y carta, teclado, Escape, presión cancelada, movimiento reducido y fallback sin WebGL. `tests/wishes-audio.spec.ts` comprueba la migración del deseo original, los siete espacios, operaciones independientes, activación de audio durante un gesto, reintento tras bloqueo y reproducción nativa con Web Audio suspendido. Las capturas quedan en `test-results/`. Las pruebas WebKit no sustituyen una comprobación de audibilidad en un iPhone físico.
