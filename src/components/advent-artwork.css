@@ -1,0 +1,77 @@
+.advent-artwork { --art-accent: #b4cdd3; color: #e4c994; margin: -10px auto 22px; max-width: 440px; }
+.advent-art-stage { overflow: hidden; border-radius: 50% 50% 14px 14px; background: radial-gradient(ellipse at center, #9c85b31a, transparent 70%); }
+.advent-art-stage svg { display: block; width: 100%; height: auto; }
+.art-halo { fill: #c5b3da08; }
+.art-theme-icecream, .art-theme-heart, .art-theme-chocolate { color: #efc5c2; }
+.art-theme-wash, .art-theme-car, .art-theme-oil { color: #b2d9e0; }
+.art-theme-christmas { color: #efd39b; background: radial-gradient(ellipse, #87b39912, transparent 70%); }
+.art-caption { font: italic 18px/1.5 "Cormorant Garamond", serif; text-align: center; color: #dfd4c3; margin: 0 12px; }
+.advent-reveal .art-replay { font-size: 9px; opacity: .8; margin: 5px auto 0; display: flex; }
+.advent-modal .advent-reveal { position: relative; overflow: hidden; border-radius: 90px 90px 16px 16px; background: radial-gradient(ellipse at top, #77648d36, transparent 65%), linear-gradient(150deg,#1b293c,#111b2d); box-shadow: inset 0 0 45px #0b102340; }
+.advent-reveal::before { content: ""; position: absolute; inset: 9px; border: 1px solid #ddc89424; border-radius: 82px 82px 10px 10px; pointer-events: none; }
+.advent-reveal .advent-letter-copy { font: 21px/1.65 "Cormorant Garamond", serif !important; max-width: 490px !important; color: #eee4d4; }
+.advent-letter-divider { display: flex; justify-content: center; align-items: center; gap: 15px; color: var(--gold); margin: 18px auto; }
+.advent-letter-divider::before, .advent-letter-divider::after { content: ""; width: 55px; height: 1px; background: linear-gradient(90deg,transparent,#dcc38b70,transparent); }
+.advent-reveal .advent-letter-signature { font: 28px/1.5 "Allura", cursive !important; color: #d8bd92; }
+.art-background-stars { animation: art-arrive 2s ease both; }
+.art-moon-wake { animation: art-wake 2.5s ease both; transform-origin: 200px 120px; }
+.art-twinkle { animation: art-glimmer 3s ease both; }
+.art-flap { transform-origin: 200px 100px; animation: art-unfold 1.2s ease both; }
+.art-letter { animation: art-letter-rise 2s ease both; }
+.art-secret-hearts { animation: art-secret 2.8s ease both; }
+.art-hug-left { animation: art-embrace-left 2.5s ease both; }
+.art-hug-right { animation: art-embrace-right 2.5s ease both; }
+@keyframes art-embrace-left { from { opacity: 0; transform: translateX(-35px); } to { opacity: 1; transform: none; } }
+@keyframes art-embrace-right { from { opacity: 0; transform: translateX(35px); } to { opacity: 1; transform: none; } }
+.art-scoop { animation: art-scoop-drop 1.8s cubic-bezier(.2,.8,.3,1.15) both; }
+.art-sprinkles { animation: art-sprinkle 2.7s ease both; }
+.art-box-lid { animation: art-lid 2s ease both; transform-origin: 200px 110px; }
+.art-food { animation: art-food 2.2s ease both; }
+.art-drawn-heart { stroke-dasharray: 1; animation: art-draw 3s ease both; }
+.art-car { animation: art-drive 2.7s cubic-bezier(.2,.7,.2,1) both; }
+.art-christmas-secret { animation: art-secret 2.8s ease both; }
+.art-snow { animation: art-snowfall 4s ease both; }
+@keyframes art-snowfall { from { opacity: 0; transform: translateY(-40px); } 25% { opacity: .8; } to { opacity: .4; transform: translateY(35px); } }
+.art-oil-drop { animation: art-drop 2.3s ease both; }
+.art-headlight { animation: art-glimmer 3s ease both; }
+.art-bubbles { animation: art-bubbles 3s ease both; }
+.art-clean-shine { animation: art-secret 3.3s ease both; }
+.art-curtain-left { animation: art-curtain-left 2.5s ease both; }
+.art-curtain-right { animation: art-curtain-right 2.5s ease both; }
+.art-breakfast-tray { animation: art-tray 2s ease both; }
+.art-steam { animation: art-steam 3s ease both; }
+.art-firework { animation: art-firework 2.7s ease both; }
+.art-firework-1 { animation-delay: .35s; }
+.art-firework-2 { animation-delay: .7s; }
+.art-date-path { animation: art-arrive 2.7s ease both; }
+.art-date-seats { animation: art-tray 3s ease both; }
+@keyframes art-arrive { from { opacity: 0; } to { opacity: .65; } }
+@keyframes art-wake { from { opacity: 0; transform: translateY(18px) rotate(-18deg); } to { opacity: 1; transform: none; } }
+@keyframes art-glimmer { 0%, 25% { opacity: 0; } 65% { opacity: 1; } 80% { opacity: .4; } 100% { opacity: 1; } }
+@keyframes art-unfold { from { transform: scaleY(-1); } to { transform: scaleY(1); } }
+@keyframes art-letter-rise { 0%, 25% { transform: translateY(40px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes art-scoop-drop { from { transform: translateY(-95px); opacity: 0; } 65% { transform: translateY(4px); opacity: 1; } to { transform: none; } }
+@keyframes art-sprinkle { 0%, 50% { transform: translateY(-60px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes art-lid { 0%, 20% { transform: translateY(30px); } to { transform: translateY(-22px) rotate(-7deg); } }
+@keyframes art-food { 0%, 30% { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
+@keyframes art-draw { from { stroke-dashoffset: 1; fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
+@keyframes art-drive { from { transform: translateX(-320px); } 75% { transform: translateX(8px); } to { transform: none; } }
+@keyframes art-secret { 0%, 35% { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes art-drop { 0% { opacity: 0; transform: translateY(-25px); } 25% { opacity: 1; } 80% { opacity: 1; transform: translateY(47px); } 100% { opacity: 0; transform: translateY(55px); } }
+@keyframes art-bubbles { from { opacity: 0; transform: translateY(60px); } 25%, 65% { opacity: 1; } to { opacity: .5; transform: translateY(-20px); } }
+@keyframes art-curtain-left { 0%, 15% { transform: none; } to { transform: translateX(-90px); } }
+@keyframes art-curtain-right { 0%, 15% { transform: none; } to { transform: translateX(90px); } }
+@keyframes art-tray { from { opacity: 0; transform: translateY(35px); } to { opacity: 1; transform: none; } }
+@keyframes art-steam { from { opacity: 0; transform: translateY(15px); } to { opacity: .7; transform: none; } }
+@keyframes art-firework { 0%, 15% { opacity: 0; transform: scale(.1); } 60% { opacity: 1; transform: scale(1.1); } 100% { opacity: .75; transform: scale(1); } }
+.reduced-motion .advent-artwork *, .page-hidden .advent-artwork * { animation-play-state: paused !important; }
+.reduced-motion .advent-artwork * { animation-delay: -10s !important; animation-duration: 1ms !important; }
+@media (prefers-reduced-motion: reduce) {
+  .advent-artwork * { animation-delay: -10s !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+}
+@media (max-width: 420px) {
+  .advent-modal .advent-reveal { border-radius: 60px 60px 14px 14px; }
+  .advent-reveal::before { border-radius: 52px 52px 9px 9px; }
+  .advent-artwork { margin-top: 0; }
+  .advent-reveal .advent-letter-copy { font-size: 20px !important; }
+}

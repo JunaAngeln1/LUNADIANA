@@ -99,14 +99,31 @@ Después de guardar un deseo, al abrirlo aparece la opción para compartir. Exig
 
 El endpoint es una dirección pública incorporada en el frontend, no una contraseña. Nunca pongas claves privadas en variables `VITE_*`. Para probar el envío real debes configurar tu formulario; no se incluye ninguna cuenta externa ni se han enviado deseos reales durante las pruebas.
 
-## Publicar como sitio estático
+## Calendario lunar de adviento
+
+### Botón temporal de pruebas
+
+`ADVENT_PREVIEW_ENABLED = true` al inicio de `server/advent.mjs` habilita «Probar todas las cartas». Cualquier visitante puede usar esta vista previa para abrir todas las fechas; no guarda aperturas ni permite marcar canjes. «Salir del modo de pruebas» restaura el calendario normal. Para desactivarlo, cambia la constante a `false` y vuelve a desplegar: el servidor también deshabilita el acceso anticipado con `?preview=1`.
+
+El acceso «Calendario lunar» aparece en la cabecera al entrar al universo. Incluye mensajes de anticipación el 18 y 19 de diciembre de 2026 y trece cupones del 20 de diciembre al 1 de enero de 2027. Los días 22, 28 y 31 regalan besos (solo si quiere), su comida favorita cocinada con cariño y un abrazo opcional para terminar el año. Navidad tiene un regalo sorpresa y el 1 de enero una salida especial.
+
+- Las casillas se habilitan desde las 00:00 de su fecha en **America/Bogota**, y siguen disponibles después. Los cupones no vencen.
+- Cada fecha tiene una ilustración SVG y una animación breve propia en `src/components/AdventArtwork.tsx` y `advent-artwork.css`. «Repetir la magia» reproduce la escena de nuevo. La opción de movimiento reducido muestra las composiciones finales sin la secuencia animada.
+- `server/advent.mjs` guarda los textos exclusivamente en el servidor. `/api/advent` entrega solo las fechas y estados; al abrir una casilla vuelve a validar la fecha antes de devolver su contenido. Cambiar el reloj o el almacenamiento del navegador no desbloquea regalos futuros.
+- `api/advent.mjs` sirve la función en Vercel; Vite proporciona la misma API en desarrollo y vista previa. **El calendario necesita esta API: subir únicamente `dist/` a un alojamiento estático no es suficiente.** En otros proveedores hay que adaptar la función.
+- `lunar_advent_2026` guarda identificadores de casillas abiertas y marcas de canje en este navegador. «Marcar como canjeado» es un registro personal reversible, no envía una solicitud ni sincroniza dispositivos.
+- Sin conexión al servidor no se abren nuevas casillas. El calendario actualiza sus estados cada minuto y al volver a la pestaña.
+- Para personalizar regalos o fechas, edita `server/advent.mjs`. No importes ese módulo desde `src/` para mantener las sorpresas fuera del código público.
+- Verificación: `node --test tests/advent-server.test.mjs` y `npx playwright test tests/advent.spec.ts`.
+
+## Publicar la experiencia base como sitio estático
 
 - **Netlify / Cloudflare Pages:** comando `npm run build`, directorio de publicación `dist`.
 - **Vercel:** configuración incluida en `vercel.json`; sigue los pasos de la sección siguiente.
 - **GitHub Pages:** publica el contenido de `dist` en la rama o mediante GitHub Actions. `base: './'` permite servirlo bajo un subdirectorio.
 - **Otro alojamiento:** sube todo `dist/`, incluyendo `assets` y `credits.html`.
 
-No necesita backend ni reglas de rutas especiales. Configura la variable de Formspree antes de compilar si quieres habilitarla.
+La experiencia base no necesita backend ni reglas de rutas especiales. El calendario requiere la API descrita arriba (incluida para Vercel). Configura la variable de Formspree antes de compilar si quieres habilitarla.
 
 ### Desplegar este repositorio en Vercel
 

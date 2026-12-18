@@ -12,6 +12,7 @@ import {
   MoveRight,
   Pause,
   Play,
+  Gift,
 } from "lucide-react";
 import { config } from "../experience.config";
 import { audio } from "../lib/audio";
@@ -28,6 +29,7 @@ import { CinematicIntro } from "./CinematicIntro";
 import { Constellation } from "./Constellation";
 import { WishExperience } from "./WishExperience";
 import { FinalLetter } from "./FinalLetter";
+import { AdventCalendar } from "./AdventCalendar";
 type Stage = "intro" | "journey" | "reveal" | "explore";
 const positions = [
   [15, 26],
@@ -48,7 +50,7 @@ export function ExperienceController() {
   );
   const [resources, setResources] = useState(0),
     [loading, setLoading] = useState(true);
-  const [modal, setModal] = useState<"wish" | "letter" | null>(null),
+  const [modal, setModal] = useState<"wish" | "letter" | "advent" | null>(null),
     [message, setMessage] = useState<{ text: string; index?: number } | null>(
       null,
     );
@@ -442,6 +444,11 @@ export function ExperienceController() {
         </a>
         <div className="header-right">
           <span className="private-universe">UN UNIVERSO SOLO PARA TI</span>
+          {exploring && <button className="advent-launch" aria-label="Calendario lunar" onClick={(event) => { event.currentTarget.focus(); setMessage(null); setModal("advent"); }}>
+            <span className="advent-launch-icon" aria-hidden="true"><Gift size={25} strokeWidth={1.5} /></span>
+            <span className="advent-launch-copy"><strong>Calendario lunar</strong><small>Hay sorpresas para ti</small></span>
+            <Sparkles className="advent-launch-sparkle" size={18} aria-hidden="true" />
+          </button>}
           <button
             className="icon-button audio-control"
             onClick={toggleAudio}
@@ -654,6 +661,7 @@ export function ExperienceController() {
           onClose={() => setModal(null)}
         />
       )}
+      {modal === "advent" && <AdventCalendar onClose={() => setModal(null)} />}
       {modal === "letter" && (
         <FinalLetter
           onClose={() => {
