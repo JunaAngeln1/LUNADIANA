@@ -22,6 +22,20 @@ export const config = {
     music: "./assets/lunar-ambient.wav",
   },
   sharingEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT || "",
+  skyDate: {
+    title: "Diana, tenemos una pequeña cita con el cielo.",
+    startsAt: "2026-12-23T17:30:00-05:00",
+    endsAt: "2026-12-23T18:00:00-05:00",
+    location: "Santa Marta, Colombia",
+    reminderMinutes: 30,
+    paragraphs: [
+      "Este 23 de diciembre, cerca de las 5:30 p. m., si el día te regala un ratito, mira la Luna.",
+      "Cuando la sientas más cerca, imagina que el universo se enteró de aquella promesa y que la Luna decidió acercarse un poquito para ayudarme a cumplirla.",
+      "Sé que nuestros días están llenos de cosas. No hace falta que coincidamos a la misma hora: me basta con pensar que, entre tantas ocupaciones, podemos compartir un pequeño instante mirando el mismo cielo.",
+      "Y si ese día no puedes, no pasa nada. La Luna que construí para ti seguirá aquí.",
+    ],
+    closing: "Te prometí la Luna. Y cada vez que la miro, me acuerdo de ti.",
+  },
   intro: [
     "¿Recuerdas que te prometí bajar la Luna?",
     "Estuve pensando en cómo cumplir aquella promesa...",

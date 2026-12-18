@@ -13,6 +13,7 @@ import {
   Pause,
   Play,
   Gift,
+  CalendarDays,
 } from "lucide-react";
 import { config } from "../experience.config";
 import { audio } from "../lib/audio";
@@ -30,6 +31,7 @@ import { Constellation } from "./Constellation";
 import { WishExperience } from "./WishExperience";
 import { FinalLetter } from "./FinalLetter";
 import { AdventCalendar } from "./AdventCalendar";
+import { SkyDateInvitation } from "./SkyDateInvitation";
 type Stage = "intro" | "journey" | "reveal" | "explore";
 const positions = [
   [15, 26],
@@ -50,7 +52,7 @@ export function ExperienceController() {
   );
   const [resources, setResources] = useState(0),
     [loading, setLoading] = useState(true);
-  const [modal, setModal] = useState<"wish" | "letter" | "advent" | null>(null),
+  const [modal, setModal] = useState<"wish" | "letter" | "advent" | "sky-date" | null>(null),
     [message, setMessage] = useState<{ text: string; index?: number } | null>(
       null,
     );
@@ -443,7 +445,10 @@ export function ExperienceController() {
           </span>
         </a>
         <div className="header-right">
-          <span className="private-universe">UN UNIVERSO SOLO PARA TI</span>
+          <button className="sky-date-launch" aria-label="Nuestra cita con el cielo: 23 de diciembre, 5:30 p. m." onClick={(event) => { event.currentTarget.focus(); setMessage(null); setModal("sky-date"); }}>
+            <CalendarDays size={16} aria-hidden="true" />
+            <span><strong>23 DIC</strong><small>5:30 p. m.</small></span>
+          </button>
           {exploring && <button className="advent-launch" aria-label="Calendario lunar" onClick={(event) => { event.currentTarget.focus(); setMessage(null); setModal("advent"); }}>
             <span className="advent-launch-icon" aria-hidden="true"><Gift size={25} strokeWidth={1.5} /></span>
             <span className="advent-launch-copy"><strong>Calendario lunar</strong><small>Hay sorpresas para ti</small></span>
@@ -662,6 +667,7 @@ export function ExperienceController() {
         />
       )}
       {modal === "advent" && <AdventCalendar onClose={() => setModal(null)} />}
+      {modal === "sky-date" && <SkyDateInvitation onClose={() => setModal(null)} />}
       {modal === "letter" && (
         <FinalLetter
           onClose={() => {

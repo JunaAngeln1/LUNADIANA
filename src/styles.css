@@ -2077,6 +2077,37 @@ h1 em {
   padding: 12px;
   min-height: 44px;
 }
+.sky-date-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #d4b98c55;
+  border-radius: 8px;
+  background: #0b132bd9;
+  color: var(--gold);
+}
+.sky-date-launch span { display: grid; gap: 4px; text-align: left; }
+.sky-date-launch strong { font-size: 10px; font-weight: 400; letter-spacing: 1.2px; }
+.sky-date-launch small { font-size: 9px; color: #c4cfdf; }
+.sky-date-launch:hover { border-color: var(--gold); background: #19233a; }
+.sky-date-modal { width: min(590px, calc(100% - 32px)); }
+.sky-date-modal h2 { font-size: clamp(31px, 4vw, 43px); text-wrap: balance; }
+.sky-date-time { text-align: center; color: var(--gold); font-size: 11px; margin-bottom: 26px; }
+.sky-date-body p { font: 400 22px/1.45 'Cormorant Garamond', serif; color: #d7deea; margin: 17px 0; }
+.sky-date-closing { font: italic 25px/1.4 'Cormorant Garamond', serif; color: var(--gold); margin: 25px 0; }
+.sky-date-modal .privacy-note { margin-bottom: 8px; }
+.sky-date-return { display: flex; margin: 8px auto 0; }
+.calendar-feedback { font-size: 11px; line-height: 1.8; color: #ccd7e8; }
+@media (max-width: 700px) {
+  .experience-header:has(.advent-launch) { grid-template-columns: 1fr auto auto; column-gap: 9px; }
+  .header-right:has(.advent-launch) .sky-date-launch { grid-column: 2; grid-row: 1; }
+  .header-right:has(.advent-launch) .audio-control { grid-column: 3; grid-row: 1; }
+  .header-right { gap: 9px; }
+  .sky-date-launch { gap: 6px; padding: 6px 8px; }
+  .sky-date-body p { font-size: 21px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *:before,

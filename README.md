@@ -63,6 +63,15 @@ El TIFF 4K se convierte con Sharp. Los recursos ya están incluidos; este paso n
 6. Los controles inferiores permiten reducir el movimiento y repetir la introducción conservando los recuerdos.
 
 ## Persistencia y privacidad
+### Invitación del 23 de diciembre
+
+El botón **23 DIC · 5:30 p. m.** está disponible desde la pantalla inicial, sin desbloquear la Luna ni completar el calendario. Abre la dedicatoria para Diana sobre la promesa y la Luna que quiso ayudar a cumplirla.
+
+El texto y la fecha se personalizan en `config.skyDate`. La cita está fijada para el **23 de diciembre de 2026, 17:30 en Santa Marta (UTC−05:00)**. Es una invitación romántica, no una predicción astronómica.
+
+**Recordármelo** descarga un evento `.ics` con aviso 30 minutos antes (17:00). Diana debe abrirlo y confirmar su incorporación a su calendario; la web no programa notificaciones por sí sola. Los horarios se exportan en UTC para conservar el instante correcto en cualquier dispositivo. Después de las 18:00 de ese día se conserva la dedicatoria y se oculta la descarga del recordatorio.
+
+### Recuerdos locales
 
 - `lunar_progress`: introducción, estrellas, constelación, Luna, carta y audio.
 - `lunar_wish`: formato `{ version: 2, wishes: [...] }`, con hasta siete deseos. Cada uno guarda espacio (`slot` 0–6), identificador, contenido, fecha, posición, estado de guardado y de compartición.
