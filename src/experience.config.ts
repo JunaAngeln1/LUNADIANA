@@ -19,7 +19,7 @@ export const config = {
     moonHeight: "./assets/moon-height.jpg",
     moonFallback: "./assets/full-moon.webp",
     silhouette: "./assets/girl.svg",
-    music: "./assets/lunar-ambient.wav",
+    music: "./assets/recuerdo-lunar.wav",
   },
   sharingEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT || "",
   skyDate: {
