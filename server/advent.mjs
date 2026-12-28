@@ -10,13 +10,13 @@ const entries = [
   ["2026-12-23", "gift", "Un Hot Wheels sorpresa", "Un pequeño auto para una gran sonrisa. Vale por un Hot Wheels elegido especialmente para ti. ¡El modelo será sorpresa!"],
   ["2026-12-24", "gift", "Una Nochebuena de chocolate", "Vale por chocolates para endulzar tu Navidad. Que esta Nochebuena te abrace bonito, incluso cuando solo pueda hacerlo con palabras."],
   ["2026-12-25", "gift", "Tu regalo sorpresa de Navidad", "La Luna hizo de Santa y guardó un regalo especial para ti. Vale por una sorpresa navideña: el secreto se descubre al recibirla. Feliz Navidad, con todo mi cariño."],
-  ["2026-12-26", "gift", "Un mimo para Chimuela", "Sigue cuidando de Chimuela, ella también te enseña a seguir adelante. Quererte en los detalles es algo que aprendí contigo, y eso no se borra."],
-  ["2026-12-27", "gift", "Chimuela, como una estrella", "Para que Chimuela vuelva a brillar, como tú cada vez que lo intentas. No todo lo bueno se queda, pero todo lo bueno te acompaña."],
-  ["2026-12-28", "gift", "Hoy cocino para ti", "Iba a ser la primera vez que cocinaba para ti: tu plato favorito, hecho con cariño. Quería que pasara… pero no funcionó."],
-  ["2026-12-29", "gift", "Película, snacks y nosotros", "Iba a ser nuestra primera noche de película, con tus snacks y todo. Queríamos que pasara… pero no se pudo. Aun así, el cariño de lo que sí vivimos es real."],
-  ["2026-12-30", "gift", "Un desayuno especial", "Que algún día despiertes sin prisa y con ganas. La verdad, quería que todo esto funcionara… pero no fue así. Te deseo lo mejor, sin nada guardado."],
-  ["2026-12-31", "gift", "Un abrazo para terminar el año", "Un abrazo para cerrar el año con gratitud. Quería que funcionara y no pudo ser. Te deseo el mundo. Feliz Año Nuevo."],
-  ["2027-01-01", "gift", "Una salida especial, solo tú y yo", "El primer día del año trae un nuevo comienzo, también para mí. Quise que fuera contigo y no se pudo. No me arrepiento de nada de lo que vivimos: solo queda la desilución de que no haya sido, y el cariño de lo bueno que sí hubo. Te deseo la felicidad completa. Feliz Año Nuevo."],
+  ["2026-12-26", "gift", "Un mimo para Chimuela", "Vale por el aceite para Chimuela, el adecuado para que siga acompañándote en tus próximos caminos. Porque cuidar a tu compañera de aventuras también es una forma de quererte."],
+  ["2026-12-27", "gift", "Chimuela, como una estrella", "Vale por una lavada para Chimuela. Para que vuelva a brillar bajo la Luna y esté lista para llevarte a muchas más aventuras."],
+  ["2026-12-28", "gift", "Hoy cocino para ti", "Vale por prepararte tu comida favorita. Tú eliges el plato y el día; yo me encargo de cocinar con mucho cariño."],
+  ["2026-12-29", "gift", "Película, snacks y nosotros", "Vale por una noche de películas con tus snacks favoritos. Tú eliges la película; yo preparo nuestro pequeño cine."],
+  ["2026-12-30", "gift", "Un desayuno especial", "Vale por un desayuno rico, preparado o elegido con cariño para ti. Una mañana sin prisas también puede ser un regalo."],
+  ["2026-12-31", "gift", "Un abrazo para terminar el año", "Vale por un abrazo largo, de esos que acompañan sin prisa, solo si te apetece. Para despedir el año o para cualquier día en que quieras uno. ¡Feliz Año Nuevo!"],
+  ["2027-01-01", "gift", "Una salida especial, solo tú y yo", "El primer regalo del año es tiempo juntos. Vale por una salida especial planeada con cariño, solo para nosotros. Elegimos el día y hacemos de este comienzo un recuerdo bonito. Feliz Año Nuevo."],
 ].map(([date, kind, title, message]) => ({ id: date, date, kind, title, message }));
 
 export function calendarResponse(id, now = new Date()) {
