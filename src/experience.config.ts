@@ -72,11 +72,76 @@ export const config = {
     after: "Ojalá algún día ese deseo encuentre su camino hacia ti.",
   },
   letter: [
-    "Te prometí bajar la Luna.",
-    "Y aunque todavía no he encontrado la manera de arrancarla del cielo, quise encontrar una forma de acercártela.",
-    "Así que construí este pequeño universo para ti, donde cada estrella guarda algo bonito que encuentro en ti y donde la Luna, por un instante, te pertenece.",
-    "Quizás no pueda darte el universo entero, pero sí puedo dedicarte mi tiempo, mi imaginación y esas pequeñas locuras que nacen cuando pienso en ti.",
-    "Y si algún día miras al cielo y encuentras la Luna, espero que recuerdes que hubo alguien que, por verte sonreír, intentó bajártela.",
+    {
+      kind: "text",
+      content:
+        "Quiero empezar con este poema, porque entre sus versos encontré algunas preguntas que, de alguna manera, también viven en mí. Quizás porque hay sentimientos que no he sabido expresar y palabras que se me han quedado guardadas, esperando el momento correcto para salir.",
+    },
+    { kind: "poem-title", content: "¡ME PREGUNTÓ!" },
+    {
+      kind: "verse",
+      content:
+        "Me preguntó si nuestros corazones se están deseando al mismo tiempo.",
+    },
+    {
+      kind: "verse",
+      content:
+        "Me preguntó si habito en tu mente como tú habitas en la mía.",
+    },
+    {
+      kind: "verse",
+      content:
+        "Me preguntó por qué no dices lo que tienes atorado en tu garganta, pero me doy cuenta de cuánto yo guardo en la mía.",
+    },
+    {
+      kind: "verse",
+      content:
+        "Me preguntó si tus abrazos extrañan los míos, porque los míos se sienten vacíos.",
+    },
+    {
+      kind: "verse",
+      content:
+        "Me preguntó si los dos miramos a la misma estrella, pero el miedo es tan grande que nos quedamos atorados en el hubiera.",
+    },
+    {
+      kind: "verse",
+      content:
+        "Me preguntó si algún día seamos uno para toda la vida, porque mi amor será todo tuyo, querida.",
+    },
+    {
+      kind: "poem-author",
+      content: "— Héctor Olivares, Sentimientos de un poeta.",
+    },
+    {
+      kind: "text",
+      content:
+        "Y quizás, después de leerlo, entiendo que algunas de esas preguntas no deberían quedarse suspendidas en el aire. Por eso quiero responderte, no con promesas ni con palabras que suenen bonitas, sino con un poco de honestidad.",
+    },
+    {
+      kind: "text",
+      content:
+        "Tal vez sí, hice las cosas mal. Quizás me ganó el afán. Después de tanto tiempo sin sentir algo verdaderamente especial, llegaste tú y confundí las ganas de conocerte con la necesidad de adelantar el tiempo. Me ilusioné, imaginé posibilidades y quise llegar demasiado pronto a lugares que debíamos descubrir despacio. Y lo lamento, de corazón.",
+    },
+    {
+      kind: "text",
+      content:
+        "Pero hay algo de lo que jamás me arrepentiré: de haberte conocido. Porque eres una mujer extraordinaria, fuerte, inteligente y con una luz que merece ser admirada. Eres de esas personas que uno no quisiera conocer a medias, de esas por las que vale la pena detenerse, aprender y volver a intentarlo.",
+    },
+    {
+      kind: "text",
+      content:
+        "Quizás no hice las preguntas correctas, quizás mis sentimientos caminaron más rápido que mis pasos. Pero hoy no quiero apresurar nada, ni pedirte que sientas lo mismo que yo. Quiero hacer las cosas bien, conocerte de verdad, respetar tus tiempos y permitir que la vida nos muestre qué puede nacer de esto.",
+    },
+    {
+      kind: "text",
+      content:
+        "No me arrepiento de lo que sentí, solo de no haber sabido llevarlo con la calma que merecía. Y si algo quisiera pedirle a esta historia, es la oportunidad de escribirla de nuevo, esta vez sin prisas, sin miedos y con el corazón en el lugar correcto.",
+    },
+    {
+      kind: "text",
+      content:
+        "Porque, entre todas las preguntas que plantea ese poema, hay una respuesta que sí tengo clara: me gustas. Y si me lo permites, quisiera que esta vez no intentáramos adivinar cómo termina la historia, sino que nos diéramos la oportunidad de disfrutar cómo comienza.",
+    },
   ],
   final: "No podía cambiar el cielo, así que decidí crear uno para ti.",
   welcome: "Bienvenida de nuevo. Tu Luna sigue aquí.",

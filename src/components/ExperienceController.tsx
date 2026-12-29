@@ -61,7 +61,9 @@ export function ExperienceController() {
     [automatic, setAutomatic] = useState(false),
     [approach, setApproach] = useState(progress.moon ? 1 : 0),
     [moonMoment, setMoonMoment] = useState(false),
-    [wishFlight, setWishFlight] = useState<Wish | null>(null);
+    [wishFlight, setWishFlight] = useState<Wish | null>(null),
+    [letterNotice, setLetterNotice] = useState(false),
+    [letterSeen, setLetterSeen] = useState(false);
   const [systemReduced, setSystemReduced] = useState(
       () => matchMedia("(prefers-reduced-motion: reduce)").matches,
     ),
@@ -258,6 +260,20 @@ export function ExperienceController() {
     const timer = setTimeout(() => setWishFlight(null), 3000);
     return () => clearTimeout(timer);
   }, [wishFlight]);
+  useEffect(() => {
+    if (modal !== "letter") return;
+    setLetterSeen(true);
+    setLetterNotice(false);
+  }, [modal]);
+  useEffect(() => {
+    if (stage !== "explore" || !progress.letter || letterSeen || modal) return;
+    const show = setTimeout(() => setLetterNotice(true), 1500);
+    const hide = setTimeout(() => setLetterNotice(false), 9500);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
+  }, [stage, progress.letter, letterSeen, modal]);
   function start() {
     activated.current = true;
     setStage("journey");
@@ -586,7 +602,7 @@ export function ExperienceController() {
           <div className="footer-controls">
             {progress.letter && (
               <button
-                className="icon-button"
+                className={`icon-button${letterSeen ? "" : " unread"}`}
                 aria-label="Volver a abrir la carta"
                 onClick={() => setModal("letter")}
               >
@@ -620,6 +636,27 @@ export function ExperienceController() {
         <div className="intro-signoff">
           HECHO CON TIEMPO, IMAGINACIÓN Y CARIÑO <span>— {config.author}</span>
         </div>
+      )}
+      {letterNotice && !modal && (
+        <button
+          className="message-notice"
+          aria-live="polite"
+          onClick={() => setModal("letter")}
+        >
+          <span className="notice-icon" aria-hidden="true">
+            <Mail size={17} />
+          </span>
+          <span className="notice-copy">
+            <strong>
+              Nuevo mensaje
+              <i className="notice-dot" aria-hidden="true" />
+            </strong>
+            <small>
+              Una carta para ti · {config.author}
+            </small>
+          </span>
+          <span className="notice-time">ahora</span>
+        </button>
       )}
       {toast && (
         <div className="toast" role="status">
