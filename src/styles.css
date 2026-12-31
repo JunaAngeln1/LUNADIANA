@@ -441,8 +441,8 @@ h1 em {
   color: #abb4c4;
 }
 .icon-button {
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -457,6 +457,8 @@ h1 em {
   background: #cad7ee0b;
 }
 .audio-control {
+  width: 52px;
+  height: 52px;
   border: 1px solid #b7c2d324;
 }
 .eyebrow {
@@ -1144,7 +1146,7 @@ h1 em {
 }
 .advent-launch:hover { transform: translateY(-2px); border-color: #f0d49b; box-shadow: 0 0 32px #d6b77335; }
 .advent-launch:focus-visible { outline: 2px solid #f0d49b; outline-offset: 5px; }
-.advent-launch-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #dcc18a16; border: 1px solid #dcc18a35; }
+.advent-launch-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 13px; background: #dcc18a16; border: 1px solid #dcc18a35; }
 .advent-launch-copy { display: flex; flex-direction: column; gap: 5px; text-align: left; }
 .advent-launch-copy strong { font-size: 13px; font-weight: 400; letter-spacing: .5px; }
 .advent-launch-copy small { color: #c5cddd; font-size: 9px; letter-spacing: .6px; }
@@ -1159,6 +1161,10 @@ h1 em {
   .experience-header .header-right:has(.advent-launch) { display: contents; }
   .advent-launch { grid-column: 1 / -1; grid-row: 2; width: 100%; min-height: 64px; }
   .header-right:has(.advent-launch) .audio-control { grid-column: 2; grid-row: 1; }
+  .icon-button { width: 44px; height: 44px; }
+  .audio-control { width: 44px; height: 44px; }
+  .advent-launch-icon { width: 44px; height: 44px; }
+  .sky-date-launch { min-height: 46px; padding: 6px 10px; }
   .advent-modal.modal { padding: 42px 16px 24px; }
 }
 @media (max-width: 420px) {
@@ -2224,8 +2230,8 @@ h1 em {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  min-height: 44px;
-  padding: 6px 10px;
+  min-height: 52px;
+  padding: 8px 14px;
   border: 1px solid #d4b98c55;
   border-radius: 8px;
   background: #0b132bd9;

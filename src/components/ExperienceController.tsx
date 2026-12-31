@@ -462,13 +462,13 @@ export function ExperienceController() {
         </a>
         <div className="header-right">
           <button className="sky-date-launch" aria-label="Nuestra cita con el cielo: 23 de diciembre, 5:30 p. m." onClick={(event) => { event.currentTarget.focus(); setMessage(null); setModal("sky-date"); }}>
-            <CalendarDays size={16} aria-hidden="true" />
+            <CalendarDays size={22} aria-hidden="true" />
             <span><strong>23 DIC</strong><small>5:30 p. m.</small></span>
           </button>
           {exploring && <button className="advent-launch" aria-label="Calendario lunar" onClick={(event) => { event.currentTarget.focus(); setMessage(null); setModal("advent"); }}>
-            <span className="advent-launch-icon" aria-hidden="true"><Gift size={25} strokeWidth={1.5} /></span>
+            <span className="advent-launch-icon" aria-hidden="true"><Gift size={28} strokeWidth={1.5} /></span>
             <span className="advent-launch-copy"><strong>Calendario lunar</strong><small>Hay sorpresas para ti</small></span>
-            <Sparkles className="advent-launch-sparkle" size={18} aria-hidden="true" />
+            <Sparkles className="advent-launch-sparkle" size={20} aria-hidden="true" />
           </button>}
           <button
             className="icon-button audio-control"
@@ -476,7 +476,7 @@ export function ExperienceController() {
             aria-label={progress.audio ? "Desactivar sonido" : "Activar sonido"}
             aria-pressed={progress.audio}
           >
-            {progress.audio ? <Volume2 size={18} /> : <VolumeX size={18} />}
+            {progress.audio ? <Volume2 size={24} /> : <VolumeX size={24} />}
           </button>
         </div>
       </header>
